@@ -2,92 +2,221 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090d18">
-  <title>ADUP AI</title> 
-  <link rel="manifest" href="./manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090610">
+<meta name="description" content="ADUP AI - Your personal AI workspace">
+<link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font-family: Arial, sans-serif;
-      background: #090d18; color: white;
-      min-height: 100vh; display: flex; flex-direction: column;
-    }
-    header {
-      padding: 20px 6%; border-bottom: 1px solid #263047;
-      font-size: 24px; font-weight: bold; color: #8bbcff;
-    }
-    main {
-      width: min(760px, 92%); margin: auto;
-      flex: 1; display: flex; flex-direction: column;
-      justify-content: center; padding: 40px 0;
-    }
-    h1 { font-size: clamp(34px, 7vw, 56px); margin-bottom: 10px; }
-    .sub { color: #9caac2; line-height: 1.6; }
-    #chat {
-      margin-top: 28px; min-height: 220px; max-height: 42vh;
-      overflow-y: auto; border: 1px solid #263047;
-      border-radius: 16px; padding: 16px;
-      background: #111a2b;
-    }
-    .msg { padding: 12px; margin: 8px 0; border-radius: 12px;
-      background: #202d45; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .user { background: #244b7c; }
-    .controls { display: flex; gap: 10px; margin-top: 12px; }
-    input {
-      flex: 1; min-width: 0; padding: 15px;
-      border-radius: 12px; border: 1px solid #34445f;
-      background: #111a2b; color: white; font-size: 16px;
-    }
-    button {
-      border: 0; border-radius: 12px; padding: 14px 20px;
-      background: #367fe8; color: white; font-weight: bold;
-      cursor: pointer;
-    }
-    footer { text-align: center; padding: 20px; color: #77849b; font-size: 13px; }
-  </style>
+<title>ADUP AI — Your AI Workspace</title>
+<style>
+:root {
+  --bg:#090610; --panel:#100b19; --panel2:#171020;
+  --border:#2b1d3b; --purple:#a855f7; --pink:#d946ef;
+  --text:#f8f4ff; --muted:#a69ab5;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+}
+button {font:inherit;cursor:pointer}
+.app {display:flex;min-height:100vh}
+.sidebar {
+  width:255px;background:#0d0814;border-right:1px solid var(--border);
+  padding:22px 16px;display:flex;flex-direction:column;gap:22px;
+}
+.logo {display:flex;align-items:center;gap:11px;font-size:23px;font-weight:800}
+.logo-icon {
+  width:39px;height:39px;border-radius:13px;
+  display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(135deg,#9333ea,#db2777);
+  box-shadow:0 0 24px #9333ea55;
+}
+.newchat {
+  padding:13px;border:1px solid #7040a0;border-radius:12px;
+  color:white;background:linear-gradient(110deg,#7627b9,#a02cc1);
+  text-align:left;font-weight:700;
+}
+.nav {display:grid;gap:8px}
+.nav button {
+  background:transparent;border:1px solid transparent;
+  padding:12px;color:#c6b8d4;text-align:left;border-radius:10px;
+}
+.nav button:hover,.nav button.active {
+  background:#21152f;border-color:#43245c;color:white;
+}
+.sidebar-bottom {margin-top:auto;color:var(--muted);font-size:12px;padding:10px}
+.main {flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar {
+  height:70px;padding:0 28px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.top-label {color:#cbb8de;font-size:14px}
+.status {color:#d4a6ff;font-size:12px}
+.content {
+  width:min(850px,92%);margin:0 auto;flex:1;
+  display:flex;flex-direction:column;padding:35px 0 24px;
+}
+.welcome {text-align:center;margin:auto 0 30px}
+.orb {
+  width:76px;height:76px;margin:0 auto 23px;border-radius:25px;
+  display:grid;place-items:center;font-size:38px;
+  background:radial-gradient(circle at 30% 20%,#c084fc,#6b21a8 55%,#241034);
+  box-shadow:0 0 45px #a855f755, inset 0 0 20px #ffffff20;
+}
+h1 {font-size:clamp(32px,6vw,49px);margin:0 0 12px;letter-spacing:-1.8px}
+.gradient {
+  background:linear-gradient(90deg,#c084fc,#e879f9,#a78bfa);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.subtitle {color:var(--muted);font-size:15px;line-height:1.6}
+.messages {display:flex;flex-direction:column;gap:15px;padding-bottom:20px}
+.msg {max-width:85%;padding:14px 17px;border-radius:17px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user {align-self:flex-end;background:linear-gradient(120deg,#512080,#7135a0);border:1px solid #9b5bc0}
+.msg.bot {align-self:flex-start;background:#171020;border:1px solid var(--border);color:#e9dff2}
+.chips {display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+.chip {
+  padding:13px;text-align:left;color:#e4d4f4;background:#120c1b;
+  border:1px solid var(--border);border-radius:13px;font-size:13px;
+}
+.chip:hover {border-color:var(--purple);background:#21132e}
+.composer {
+  background:#15101e;border:1px solid #49305e;border-radius:19px;
+  padding:12px;box-shadow:0 0 30px #8b5cf612;
+}
+.composer textarea {
+  width:100%;min-height:54px;max-height:150px;resize:vertical;
+  border:0;outline:0;background:transparent;color:white;
+  font:inherit;padding:8px;font-size:15px;
+}
+.composer-bottom {display:flex;justify-content:space-between;align-items:center}
+.composer-hint {color:#887b98;font-size:11px;padding-left:8px}
+.send {
+  border:0;border-radius:11px;padding:10px 18px;color:white;font-weight:700;
+  background:linear-gradient(120deg,#9333ea,#c026d3);
+}
+.disclaimer {text-align:center;color:#766b82;font-size:11px;margin-top:13px}
+.mobile-menu {display:none;background:none;border:0;color:white;font-size:22px}
+@media(max-width:700px) {
+  .sidebar {
+    position:fixed;z-index:5;left:-270px;top:0;bottom:0;
+    transition:left .2s;
+  }
+  .sidebar.open {left:0}
+  .mobile-menu {display:block}
+  .topbar {padding:0 15px}
+  .content {padding-top:28px}
+  .chips {grid-template-columns:1fr}
+  .msg {max-width:94%}
+}
+</style>
 </head>
 <body>
-  <header>✦ ADUP AI</header>
-  <main>
-    <h1>Meet ADUP AI.</h1>
-    <p class="sub">Your AI. Your World. A new place to explore ideas and creativity.</p>
-    <div id="chat" aria-live="polite">
-      <div class="msg">Welcome to ADUP AI! Your platform is ready.</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><div class="logo-icon">✦</div> ADUP AI</div>
+    <button class="newchat" onclick="newChat()">＋ &nbsp; New Chat</button>
+    <div class="nav">
+      <button class="active" onclick="showSection('chat',this)">✦ &nbsp; AI Chat</button>
+      <button onclick="showSection('image',this)">▧ &nbsp; Image Studio</button>
+      <button onclick="showSection('video',this)">▷ &nbsp; Video Studio</button>
+      <button onclick="showSection('history',this)">◷ &nbsp; Chat History</button>
     </div>
-    <div class="controls">
-      <input id="message" placeholder="Message ADUP AI..." />
-      <button onclick="sendMessage()">Send</button>
-    </div>
+    <div class="sidebar-bottom">ADUP AI<br>Your AI. Your World.<br><br>Version 1.0</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+        <span class="top-label" id="sectionName">AI Workspace</span>
+      </div>
+      <span class="status">✦ ADUP AI</span>
+    </header>
+
+    <section class="content">
+      <div class="welcome" id="welcome">
+        <div class="orb">✦</div>
+        <h1>Welcome to <span class="gradient">ADUP AI</span></h1>
+        <p class="subtitle">A smarter space for your ideas, creativity and imagination.</p>
+      </div>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <div class="chips" id="chips">
+        <button class="chip" onclick="usePrompt('Explain artificial intelligence in simple words')">✧ &nbsp; Explain something</button>
+        <button class="chip" onclick="usePrompt('Give me creative ideas for a project')">✦ &nbsp; Generate ideas</button>
+        <button class="chip" onclick="usePrompt('Help me write a professional email')">✎ &nbsp; Write something</button>
+        <button class="chip" onclick="usePrompt('Create a description for a beautiful landscape image')">▧ &nbsp; Explore image ideas</button>
+      </div>
+
+      <div class="composer">
+        <textarea id="prompt" placeholder="Message ADUP AI..." rows="2"></textarea>
+        <div class="composer-bottom">
+          <span class="composer-hint">Ask anything to get started</span>
+          <button class="send" onclick="sendMessage()">Send ↑</button>
+        </div>
+      </div>
+      <div class="disclaimer">ADUP AI can make mistakes. Check important information.</div>
+    </section>
   </main>
-  <footer>ADUP AI · Your AI platform</footer>
-  <script>
-    function sendMessage() {
-      const input = document.getElementById('message');
-      const chat = document.getElementById('chat');
-      const value = input.value.trim();
-      if (!value) return;
-      const msg = document.createElement('div');
-      msg.className = 'msg user';
-      msg.textContent = value;
-      chat.appendChild(msg);
-      const reply = document.createElement('div');
-      reply.className = 'msg';
-      reply.textContent = 'ADUP AI interface is ready. Connect an AI model to enable real AI replies.';
-      chat.appendChild(reply);
-      input.value = '';
-      chat.scrollTop = chat.scrollHeight;
-    }
-    document.getElementById('message').addEventListener('keydown', e => {
-      if (e.key === 'Enter') sendMessage();
-    });
-  </script> 
-  if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js");
-  });
+</div>
+<script>
+const messages = document.getElementById('messages');
+const promptBox = document.getElementById('prompt');
+
+function addMessage(text,who) {
+  const el=document.createElement('div');
+  el.className='msg '+who;
+  el.textContent=text;
+  messages.appendChild(el);
 }
+function sendMessage() {
+  const text=promptBox.value.trim();
+  if(!text)return;
+  document.getElementById('welcome').style.display='none';
+  document.getElementById('chips').style.display='none';
+  addMessage(text,'user');
+  addMessage('Your message has been received. ADUP AI is currently a front-end prototype. Connect an AI service to enable real AI answers and image generation.','bot');
+  promptBox.value='';
+}
+function usePrompt(text) {
+  promptBox.value=text;
+  promptBox.focus();
+}
+function newChat() {
+  messages.innerHTML='';
+  document.getElementById('welcome').style.display='';
+  document.getElementById('chips').style.display='grid';
+  promptBox.value='';
+  document.getElementById('sectionName').textContent='AI Workspace';
+  document.getElementById('sidebar').classList.remove('open');
+}
+function showSection(section,button) {
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  const names={chat:'AI Workspace',image:'Image Studio',video:'Video Studio',history:'Chat History'};
+  document.getElementById('sectionName').textContent=names[section];
+  if(section==='chat') {
+    document.getElementById('welcome').style.display='';
+    document.getElementById('chips').style.display='grid';
+    messages.innerHTML='';
+  } else {
+    document.getElementById('welcome').style.display='none';
+    document.getElementById('chips').style.display='none';
+    messages.innerHTML='';
+    addMessage(section==='image'?'Image Studio is coming soon. Connect an image-generation model to create images.':section==='video'?'Video Studio is coming soon. Connect a video-generation service to create videos.':'Chat history will be available when saved chat storage is connected.','bot');
+  }
+  document.getElementById('sidebar').classList.remove('open');
+}
+promptBox.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}
+});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+}
+</script>
 </body>
 </html>
