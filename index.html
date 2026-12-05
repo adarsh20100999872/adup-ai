@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>ADUP AI</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Arial, sans-serif;
+      background: #090d18; color: white;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    header {
+      padding: 20px 6%; border-bottom: 1px solid #263047;
+      font-size: 24px; font-weight: bold; color: #8bbcff;
+    }
+    main {
+      width: min(760px, 92%); margin: auto;
+      flex: 1; display: flex; flex-direction: column;
+      justify-content: center; padding: 40px 0;
+    }
+    h1 { font-size: clamp(34px, 7vw, 56px); margin-bottom: 10px; }
+    .sub { color: #9caac2; line-height: 1.6; }
+    #chat {
+      margin-top: 28px; min-height: 220px; max-height: 42vh;
+      overflow-y: auto; border: 1px solid #263047;
+      border-radius: 16px; padding: 16px;
+      background: #111a2b;
+    }
+    .msg { padding: 12px; margin: 8px 0; border-radius: 12px;
+      background: #202d45; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .user { background: #244b7c; }
+    .controls { display: flex; gap: 10px; margin-top: 12px; }
+    input {
+      flex: 1; min-width: 0; padding: 15px;
+      border-radius: 12px; border: 1px solid #34445f;
+      background: #111a2b; color: white; font-size: 16px;
+    }
+    button {
+      border: 0; border-radius: 12px; padding: 14px 20px;
+      background: #367fe8; color: white; font-weight: bold;
+      cursor: pointer;
+    }
+    footer { text-align: center; padding: 20px; color: #77849b; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>✦ ADUP AI</header>
+  <main>
+    <h1>Meet ADUP AI.</h1>
+    <p class="sub">Your AI. Your World. A new place to explore ideas and creativity.</p>
+    <div id="chat" aria-live="polite">
+      <div class="msg">Welcome to ADUP AI! Your platform is ready.</div>
+    </div>
+    <div class="controls">
+      <input id="message" placeholder="Message ADUP AI..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </main>
+  <footer>ADUP AI · Your AI platform</footer>
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('message');
+      const chat = document.getElementById('chat');
+      const value = input.value.trim();
+      if (!value) return;
+      const msg = document.createElement('div');
+      msg.className = 'msg user';
+      msg.textContent = value;
+      chat.appendChild(msg);
+      const reply = document.createElement('div');
+      reply.className = 'msg';
+      reply.textContent = 'ADUP AI interface is ready. Connect an AI model to enable real AI replies.';
+      chat.appendChild(reply);
+      input.value = '';
+      chat.scrollTop = chat.scrollHeight;
+    }
+    document.getElementById('message').addEventListener('keydown', e => {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>
